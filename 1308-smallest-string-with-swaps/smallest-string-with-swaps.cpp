@@ -2,9 +2,10 @@ class Solution {
 public:
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
        
-        unordered_map<int,int> umap;
+      
         int n=s.size();
         vector<vector<int>> adj(n);
+          vector<int> bool1(n,0);
         for(int i=0;i<pairs.size();i++){
             adj[pairs[i][0]].push_back(pairs[i][1]);
             adj[pairs[i][1]].push_back(pairs[i][0]);
@@ -15,18 +16,18 @@ public:
         for(int i=0;i<n;i++){
             vector<int> v;
             vector<char> v2;
-            if(umap[i]==0){
+            if(bool1[i]==0){
                  q.push(i);
-                 umap[i]+=1;
+                 bool1[i]+=1;
                  v.push_back(i);
                  v2.push_back(s[i]);
                  while(!q.empty()){
                     int tp=q.front();
-                    vector<int> v1=adj[q.front()];
+                    vector<int> &v1=adj[q.front()];
                     q.pop();
                     for(int j=0;j<v1.size();j++){
-                        if(umap[v1[j]]==0){
-                            umap[v1[j]]+=1;
+                        if(bool1[v1[j]]==0){
+                            bool1[v1[j]]+=1;
                             v.push_back(v1[j]);
                             v2.push_back(s[v1[j]]);
                             q.push(v1[j]);
